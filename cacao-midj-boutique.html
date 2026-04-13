@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CACAO MIDJ — Le fruit entier, révélé</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --noir:#0a0806;--or:#C9A84C;--or-clair:#E8C97A;--or-pale:#F5E4B2;
+    --brun:#3D2B1F;--creme:#F2EAD8;--blanc:#FDF8F0;
+    --gris-fonce:#1a1410;--gris-moyen:#2e2218;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--noir);color:var(--creme);font-family:'Jost',sans-serif;font-weight:300;overflow-x:hidden;}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.4rem 4rem;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(to bottom,rgba(10,8,6,.97) 0%,transparent 100%);backdrop-filter:blur(4px);}
+  .nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:600;color:var(--or);letter-spacing:.12em;text-decoration:none;}
+  .nav-logo span{color:var(--creme);font-weight:300;}
+  .nav-links{display:flex;gap:2.2rem;list-style:none;}
+  .nav-links a{color:var(--creme);text-decoration:none;font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;opacity:.65;transition:opacity .3s,color .3s;}
+  .nav-links a:hover{opacity:1;color:var(--or);}
+  .nav-cta{background:var(--or);color:var(--noir)!important;padding:.55rem 1.3rem;opacity:1!important;font-weight:500!important;}
+  .nav-cta:hover{background:var(--or-clair)!important;}
+
+  /* HERO */
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 4rem 7.5rem;position:relative;overflow:hidden;}
+  .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 70% 40%,rgba(201,168,76,.07) 0%,transparent 60%),linear-gradient(160deg,#0a0806 0%,#1a1008 40%,#0d0a05 100%);}
+  .hero-circles{position:absolute;top:50%;right:8%;transform:translateY(-50%);width:500px;height:500px;}
+  .c1,.c2,.c3{position:absolute;border-radius:50%;border:1px solid;}
+  .c1{width:500px;height:500px;border-color:rgba(201,168,76,.07);top:0;left:0;animation:spin 40s linear infinite;}
+  .c2{width:360px;height:360px;border-color:rgba(201,168,76,.12);top:70px;left:70px;animation:spin 25s linear infinite reverse;}
+  .c3{width:220px;height:220px;border-color:rgba(201,168,76,.22);top:140px;left:140px;}
+  @keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+  .sold-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(201,168,76,.09);border:1px solid var(--or);color:var(--or);padding:.32rem .9rem;font-size:.63rem;letter-spacing:.22em;text-transform:uppercase;margin-bottom:2.5rem;}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--or);animation:pulse 1.5s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+  .eyebrow{font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:var(--or);margin-bottom:1.4rem;display:flex;align-items:center;gap:1rem;}
+  .eyebrow::before{content:'';display:block;width:36px;height:1px;background:var(--or);}
+  .hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3.5rem,7vw,7rem);font-weight:300;line-height:1.05;color:var(--blanc);margin-bottom:1.7rem;max-width:660px;}
+  .hero h1 em{font-style:italic;color:var(--or);}
+  .hero-sub{font-size:.98rem;font-weight:300;line-height:1.78;color:rgba(242,234,216,.6);max-width:450px;margin-bottom:2.8rem;position:relative;}
+  .hero-btns{display:flex;gap:1rem;flex-wrap:wrap;position:relative;}
+
+  /* BOUTONS */
+  .btn-p{display:inline-flex;align-items:center;gap:.6rem;background:var(--or);color:var(--noir);text-decoration:none;padding:.95rem 2.1rem;font-size:.77rem;font-family:'Jost',sans-serif;font-weight:500;letter-spacing:.16em;text-transform:uppercase;transition:background .3s,transform .25s;cursor:pointer;border:none;}
+  .btn-p:hover{background:var(--or-clair);transform:translateY(-1px);}
+  .btn-s{display:inline-flex;align-items:center;gap:.6rem;border:1px solid rgba(201,168,76,.4);color:var(--or);text-decoration:none;padding:.95rem 1.9rem;font-size:.77rem;font-family:'Jost',sans-serif;font-weight:400;letter-spacing:.16em;text-transform:uppercase;transition:border-color .3s,background .3s;cursor:pointer;background:none;}
+  .btn-s:hover{border-color:var(--or);background:rgba(201,168,76,.06);}
+  .btn-wa{display:inline-flex;align-items:center;gap:.7rem;background:#25D366;color:#fff;text-decoration:none;padding:.95rem 1.9rem;font-size:.77rem;font-family:'Jost',sans-serif;font-weight:500;letter-spacing:.14em;text-transform:uppercase;transition:background .3s,transform .25s;border-radius:4px;border:none;cursor:pointer;}
+  .btn-wa:hover{background:#1EB858;transform:translateY(-1px);}
+
+  /* STATS */
+  .stats{background:var(--brun);padding:1.8rem 4rem;display:flex;justify-content:center;gap:4.5rem;border-top:1px solid rgba(201,168,76,.14);border-bottom:1px solid rgba(201,168,76,.14);flex-wrap:wrap;}
+  .stat{text-align:center;}
+  .stat-n{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:300;color:var(--or);line-height:1;}
+  .stat-l{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(242,234,216,.4);margin-top:.25rem;}
+
+  /* LAYOUT SECTIONS */
+  .sec{padding:6.5rem 4rem;}
+  .sec-ey{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--or);margin-bottom:.9rem;display:flex;align-items:center;gap:.9rem;}
+  .sec-ey::before{content:'';display:block;width:28px;height:1px;background:var(--or);}
+  .sec-t{font-family:'Cormorant Garamond',serif;font-size:clamp(1.9rem,3.8vw,3.1rem);font-weight:300;color:var(--blanc);line-height:1.2;margin-bottom:1.4rem;}
+  .sec-t em{font-style:italic;color:var(--or);}
+  .mw{max-width:1200px;margin:0 auto;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:5.5rem;align-items:center;}
+
+  /* HISTOIRE */
+  .sec-hist{background:var(--gris-fonce);}
+  .hist-p{font-size:.93rem;line-height:1.9;color:rgba(242,234,216,.65);margin-bottom:1.4rem;}
+  .hist-p strong{color:var(--or);font-weight:500;}
+  .hist-card{background:var(--brun);border:1px solid rgba(201,168,76,.2);padding:2.8rem;position:relative;}
+  .hist-card::before{content:'';position:absolute;top:-7px;left:-7px;right:7px;bottom:7px;border:1px solid rgba(201,168,76,.08);pointer-events:none;}
+  .hist-card blockquote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.35rem;line-height:1.65;color:var(--or-pale);margin-bottom:1.8rem;}
+  .hist-card cite{font-style:normal;font-size:.73rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(242,234,216,.32);}
+  .salon-badge{display:inline-block;background:rgba(201,168,76,.09);border:1px solid rgba(201,168,76,.28);color:var(--or);padding:.45rem .9rem;font-size:.66rem;letter-spacing:.17em;text-transform:uppercase;margin-top:1.8rem;}
+
+  /* PRODUITS */
+  .sec-prod{background:var(--noir);}
+  .prod-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5px;border:1.5px solid rgba(201,168,76,.1);}
+  .prod-card{background:var(--gris-moyen);padding:2.4rem 1.9rem;position:relative;overflow:hidden;transition:background .35s;}
+  .prod-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--or);transform:scaleX(0);transition:transform .4s ease;transform-origin:left;}
+  .prod-card:hover::after{transform:scaleX(1);}
+  .prod-card:hover{background:rgba(61,43,31,.85);}
+  .prod-icon{font-size:2.5rem;margin-bottom:1.4rem;display:block;}
+  .prod-tag{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--or);margin-bottom:.55rem;}
+  .prod-nom{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:300;color:var(--blanc);margin-bottom:.75rem;line-height:1.2;}
+  .prod-desc{font-size:.86rem;line-height:1.75;color:rgba(242,234,216,.5);margin-bottom:1.8rem;}
+  .prod-foot{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid rgba(201,168,76,.1);padding-top:1.4rem;}
+  .prod-alc{font-size:.7rem;color:rgba(242,234,216,.28);letter-spacing:.1em;}
+  .prod-lk{font-size:.67rem;letter-spacing:.18em;text-transform:uppercase;color:var(--or);text-decoration:none;transition:letter-spacing .25s;}
+  .prod-card:hover .prod-lk{letter-spacing:.24em;}
+
+  /* ECO */
+  .sec-eco{background:linear-gradient(135deg,#0d1a0d 0%,#0a0806 50%,#111a0a 100%);border-top:1px solid rgba(45,74,45,.38);border-bottom:1px solid rgba(45,74,45,.38);}
+  .eco-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(45,74,45,.3);border:1px solid rgba(45,74,45,.7);color:#7BC67B;padding:.45rem .9rem;font-size:.66rem;letter-spacing:.17em;text-transform:uppercase;margin-bottom:1.8rem;}
+  .eco-t{font-family:'Cormorant Garamond',serif;font-size:clamp(1.9rem,3.5vw,3.1rem);font-weight:300;line-height:1.15;color:var(--blanc);margin-bottom:1.4rem;}
+  .eco-t strong{color:#7BC67B;font-weight:400;}
+  .eco-d{font-size:.92rem;line-height:1.9;color:rgba(242,234,216,.56);margin-bottom:2.2rem;}
+  .eco-ul{list-style:none;margin-bottom:2.2rem;}
+  .eco-ul li{display:flex;gap:.9rem;align-items:flex-start;padding:.8rem 0;border-bottom:1px solid rgba(45,74,45,.2);font-size:.87rem;color:rgba(242,234,216,.65);}
+  .eco-ul li::before{content:'✦';color:#7BC67B;font-size:.63rem;margin-top:.22rem;flex-shrink:0;}
+  .eco-box{background:rgba(45,74,45,.1);border:1px solid rgba(45,74,45,.28);padding:2.8rem 2.3rem;text-align:center;}
+  .eco-box-icon{font-size:4.5rem;margin-bottom:1.4rem;display:block;}
+  .eco-box-t{font-family:'Cormorant Garamond',serif;font-size:1.9rem;color:#7BC67B;margin-bottom:.4rem;}
+  .eco-box-s{font-size:.73rem;letter-spacing:.14em;color:rgba(242,234,216,.3);text-transform:uppercase;margin-bottom:1.4rem;}
+  .eco-box-d{font-size:.86rem;line-height:1.7;color:rgba(242,234,216,.47);}
+
+  /* ALLERGENES */
+  .sec-info{background:var(--gris-fonce);}
+  .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.4rem;margin-top:3rem;}
+  .info-card{background:rgba(10,8,6,.5);border:1px solid rgba(201,168,76,.11);padding:2rem 1.8rem;transition:border-color .3s;}
+  .info-card:hover{border-color:rgba(201,168,76,.26);}
+  .ic-icon{font-size:1.6rem;margin-bottom:1.1rem;display:block;}
+  .ic-title{font-family:'Cormorant Garamond',serif;font-size:1.28rem;color:var(--or);margin-bottom:.9rem;}
+  .ic-ul{list-style:none;font-size:.85rem;}
+  .ic-ul li{display:flex;justify-content:space-between;align-items:center;padding:.38rem 0;border-bottom:1px solid rgba(201,168,76,.07);color:rgba(242,234,216,.58);}
+  .ic-ul li:last-child{border-bottom:none;}
+  .ic-ul li span{color:rgba(242,234,216,.28);font-size:.75rem;letter-spacing:.07em;text-align:right;max-width:55%;}
+  .alert-box{background:rgba(201,168,76,.06);border-left:2.5px solid var(--or);padding:.9rem 1.1rem;margin-top:.9rem;font-size:.8rem;line-height:1.7;color:rgba(242,234,216,.62);}
+  .alert-box strong{color:var(--or);}
+  .legal-box{margin-top:2.8rem;padding:1.8rem 2rem;background:rgba(10,8,6,.4);border:1px solid rgba(201,168,76,.08);}
+  .legal-box p{font-size:.78rem;line-height:1.85;color:rgba(242,234,216,.35);}
+  .legal-box p+p{margin-top:.7rem;}
+
+  /* IMPACT */
+  .sec-impact{background:var(--brun);}
+  .imp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:3rem;}
+  .imp-item{padding:2rem 1.7rem;border:1px solid rgba(201,168,76,.1);background:rgba(10,8,6,.3);transition:border-color .3s;}
+  .imp-item:hover{border-color:rgba(201,168,76,.28);}
+  .imp-n{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;color:var(--or);line-height:1;margin-bottom:.45rem;}
+  .imp-l{font-size:.73rem;letter-spacing:.14em;text-transform:uppercase;color:var(--or-pale);margin-bottom:.75rem;}
+  .imp-d{font-size:.85rem;line-height:1.75;color:rgba(242,234,216,.5);}
+
+  /* CONTACT */
+  .sec-contact{background:var(--noir);position:relative;overflow:hidden;}
+  .sec-contact::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(201,168,76,.04) 0%,transparent 70%);}
+  .ct-inner{position:relative;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5.5rem;align-items:start;}
+  .ct-h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3.2vw,2.8rem);font-weight:300;color:var(--blanc);line-height:1.2;margin-bottom:1.4rem;}
+  .ct-h2 em{font-style:italic;color:var(--or);}
+  .ct-p{font-size:.92rem;line-height:1.85;color:rgba(242,234,216,.54);margin-bottom:2.2rem;}
+  .ct-method{display:flex;align-items:flex-start;gap:1.1rem;padding:1.3rem 0;border-bottom:1px solid rgba(201,168,76,.09);}
+  .ct-method:last-of-type{border-bottom:none;}
+  .ct-ico{width:40px;height:40px;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.18);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+  .ct-text strong{display:block;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--or);margin-bottom:.25rem;font-weight:500;}
+  .ct-text span{font-size:.85rem;color:rgba(242,234,216,.52);line-height:1.6;}
+  .ct-text a{color:#25D366;text-decoration:none;font-weight:500;}
+  .ct-text a:hover{text-decoration:underline;}
+
+  /* FORMULAIRE */
+  .form-wrap{background:var(--gris-fonce);border:1px solid rgba(201,168,76,.14);padding:2.4rem;}
+  .form-t{font-family:'Cormorant Garamond',serif;font-size:1.55rem;color:var(--blanc);margin-bottom:.4rem;}
+  .form-sub{font-size:.77rem;color:rgba(242,234,216,.36);letter-spacing:.11em;margin-bottom:1.8rem;padding-bottom:1.4rem;border-bottom:1px solid rgba(201,168,76,.1);}
+  .fg{margin-bottom:1.3rem;}
+  .fg label{display:block;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);margin-bottom:.45rem;}
+  .fg input,.fg select,.fg textarea{width:100%;background:rgba(10,8,6,.6);border:1px solid rgba(201,168,76,.17);color:var(--creme);padding:.8rem .95rem;font-family:'Jost',sans-serif;font-size:.88rem;font-weight:300;outline:none;transition:border-color .3s;-webkit-appearance:none;appearance:none;}
+  .fg input:focus,.fg select:focus,.fg textarea:focus{border-color:rgba(201,168,76,.48);}
+  .fg input::placeholder,.fg textarea::placeholder{color:rgba(242,234,216,.22);}
+  .fg select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' viewBox='0 0 11 7'%3E%3Cpath d='M1 1l4.5 4.5L10 1' stroke='%23C9A84C' stroke-width='1.4' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .9rem center;}
+  .fg select option{background:#1a1410;}
+  .fg textarea{resize:vertical;min-height:85px;}
+  .fg-row{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;}
+  .prod-checks{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-top:.45rem;}
+  .pck{display:flex;align-items:center;gap:.7rem;cursor:pointer;padding:.7rem .9rem;border:1px solid rgba(201,168,76,.11);transition:border-color .22s,background .22s;}
+  .pck:hover{border-color:rgba(201,168,76,.28);background:rgba(201,168,76,.04);}
+  .pck input[type=checkbox]{accent-color:var(--or);width:14px;height:14px;flex-shrink:0;}
+  .pck span{font-size:.8rem;color:rgba(242,234,216,.62);}
+  .form-btn{width:100%;padding:1.05rem;background:var(--or);color:var(--noir);border:none;font-family:'Jost',sans-serif;font-size:.78rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background .3s,transform .2s;margin-top:.4rem;}
+  .form-btn:hover{background:var(--or-clair);transform:translateY(-1px);}
+  .form-legal{font-size:.69rem;color:rgba(242,234,216,.25);line-height:1.6;margin-top:.9rem;text-align:center;}
+  .form-ok{display:none;text-align:center;padding:2.8rem 1.8rem;}
+  .form-ok .ok-icon{font-size:2.8rem;margin-bottom:1.4rem;}
+  .form-ok h3{font-family:'Cormorant Garamond',serif;font-size:1.75rem;color:var(--or);margin-bottom:.9rem;}
+  .form-ok p{font-size:.88rem;color:rgba(242,234,216,.56);line-height:1.75;}
+
+  /* FOOTER */
+  footer{background:var(--gris-fonce);border-top:1px solid rgba(201,168,76,.09);padding:3rem 4rem;}
+  .foot-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:2rem;margin-bottom:2.2rem;}
+  .foot-logo{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:600;color:var(--or);letter-spacing:.12em;}
+  .foot-tag{font-size:.7rem;letter-spacing:.14em;color:rgba(242,234,216,.28);text-transform:uppercase;margin-top:.28rem;}
+  .foot-nav{display:flex;gap:2.2rem;flex-wrap:wrap;}
+  .foot-nav a{color:rgba(242,234,216,.35);text-decoration:none;font-size:.73rem;letter-spacing:.1em;text-transform:uppercase;transition:color .3s;}
+  .foot-nav a:hover{color:var(--or);}
+  .foot-bot{border-top:1px solid rgba(201,168,76,.06);padding-top:1.8rem;text-align:center;font-size:.66rem;color:rgba(242,234,216,.18);letter-spacing:.09em;line-height:2;}
+
+  /* ANIMATIONS */
+  .fi{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease;}
+  .fi.vis{opacity:1;transform:translateY(0);}
+
+  /* RESPONSIVE */
+  @media(max-width:900px){
+    nav{padding:1.1rem 1.4rem;}
+    .nav-links{display:none;}
+    .sec,.hero{padding:4rem 1.4rem;}
+    .hero{padding:0 1.4rem 4.5rem;}
+    .stats{padding:1.5rem;gap:1.5rem;}
+    .grid2,.ct-inner{grid-template-columns:1fr;gap:2.8rem;}
+    .imp-grid{grid-template-columns:1fr;}
+    .hero-circles{display:none;}
+    .fg-row,.prod-checks{grid-template-columns:1fr;}
+    footer{padding:2.2rem 1.4rem;}
+    .foot-top{flex-direction:column;}
+    .info-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">CACAO <span>MIDJ</span></a>
+  <ul class="nav-links">
+    <li><a href="#produits">Produits</a></li>
+    <li><a href="#ecocabosse">EcoCABOSSE</a></li>
+    <li><a href="#infos">Allergènes & Infos</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#contact" class="nav-cta">Pré-commander</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-circles"><div class="c1"></div><div class="c2"></div><div class="c3"></div></div>
+  <div class="sold-badge fi"><span class="dot"></span>Sold Out — Salon International de l'Agriculture Paris 2026</div>
+  <div class="eyebrow fi">Côte d'Ivoire · Innovation · Premium</div>
+  <h1 class="fi">Le cacao<br>dans sa<br><em>totalité.</em></h1>
+  <p class="hero-sub fi">Là où le reste du monde ne voit que des fèves, nous révélons tout : la pulpe, le mucilage, la cabosse. Des produits rares, naturels, issus du cœur de la Côte d'Ivoire.</p>
+  <div class="hero-btns fi">
+    <a href="#contact" class="btn-p">Réserver ma commande <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    <a href="#produits" class="btn-s">Découvrir les produits</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="stat-n">100%</div><div class="stat-l">Naturel & upcyclé</div></div>
+  <div class="stat"><div class="stat-n">4</div><div class="stat-l">Produits uniques</div></div>
+  <div class="stat"><div class="stat-n">CI</div><div class="stat-l">Made in Côte d'Ivoire</div></div>
+  <div class="stat"><div class="stat-n">0</div><div class="stat-l">Perte de fruit</div></div>
+</div>
+
+<!-- HISTOIRE -->
+<section class="sec sec-hist" id="histoire">
+  <div class="mw grid2">
+    <div class="fi">
+      <div class="sec-ey">Notre histoire</div>
+      <h2 class="sec-t">Une mission née <em>sur le terrain</em></h2>
+      <p class="hist-p">Après des années à travailler directement avec les planteurs ivoiriens, j'ai réalisé quelque chose qui me dérangeait : <strong>90 % du fruit du cacao était gaspillé</strong>. La pulpe sucrée jetée. Le mucilage perdu. La cabosse abandonnée.</p>
+      <p class="hist-p">CACAO MIDJ est née de cette conviction simple : <strong>le cacao est bien plus qu'une fève</strong>. C'est un fruit entier, généreux, qui mérite d'être valorisé dans chacune de ses parties — avec le respect qu'il mérite.</p>
+      <p class="hist-p">Chaque produit que nous créons raconte cette histoire : celle d'un territoire, d'une femme, d'un engagement pour une agriculture plus juste et plus intelligente.</p>
+    </div>
+    <div class="fi">
+      <div class="hist-card">
+        <blockquote>"Le cacao ivoirien nourrit le monde depuis des décennies. Il était temps qu'il nourrisse aussi ceux qui le cultivent — pleinement, dignement."</blockquote>
+        <cite>Fondatrice, CACAO MIDJ</cite>
+        <div class="salon-badge">✦ &nbsp; Sold Out · Salon de l'Agriculture Paris 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUITS -->
+<section class="sec sec-prod" id="produits">
+  <div class="mw">
+    <div class="fi" style="max-width:580px;margin-bottom:3.5rem;">
+      <div class="sec-ey">Notre gamme</div>
+      <h2 class="sec-t">Quatre expressions<br><em>d'un seul fruit</em></h2>
+    </div>
+    <div class="prod-grid">
+      <div class="prod-card fi">
+        <span class="prod-icon">🥃</span>
+        <div class="prod-tag">Spiritueux Premium</div>
+        <div class="prod-nom">Strong Liqueur de Cacao</div>
+        <p class="prod-desc">Née des fèves les plus intenses. Une liqueur profonde, caractérielle, pour ceux qui cherchent une dégustation sans compromis.</p>
+        <div class="prod-foot"><div class="prod-alc">28% Vol. · Fève de cacao</div><a href="#contact" class="prod-lk">Réserver →</a></div>
+      </div>
+      <div class="prod-card fi">
+        <span class="prod-icon">🍊</span>
+        <div class="prod-tag">Édition Rare</div>
+        <div class="prod-nom">Sweet Liqueur Mucilage</div>
+        <p class="prod-desc">Élaborée à partir du mucilage, ce jus naturellement sucré qui enveloppe la fève. Douce, fruitée, totalement unique sur le marché mondial.</p>
+        <div class="prod-foot"><div class="prod-alc">28% Vol. · Mucilage de cacao</div><a href="#contact" class="prod-lk">Réserver →</a></div>
+      </div>
+      <div class="prod-card fi">
+        <span class="prod-icon">🌿</span>
+        <div class="prod-tag">Sans alcool · Naturel</div>
+        <div class="prod-nom">Nectar de Pulpe</div>
+        <p class="prod-desc">La pulpe du cacao transformée en boisson naturelle. Goût tropical, rafraîchissant et surprenant — le cacao sous sa vraie forme, à boire.</p>
+        <div class="prod-foot"><div class="prod-alc">0% Vol. · Pulpe naturelle</div><a href="#contact" class="prod-lk">Réserver →</a></div>
+      </div>
+      <div class="prod-card fi">
+        <span class="prod-icon">🎋</span>
+        <div class="prod-tag">Artisanal · Traditionnel</div>
+        <div class="prod-nom">Liqueur Canne à Sucre</div>
+        <p class="prod-desc">Une liqueur forte et authentique issue de la canne à sucre brut. Transformée avec méthode et tradition ivoirienne.</p>
+        <div class="prod-foot"><div class="prod-alc">50% Vol. · Canne à sucre brut</div><a href="#contact" class="prod-lk">Réserver →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ECOCABOSSE -->
+<section class="sec sec-eco" id="ecocabosse">
+  <div class="mw grid2">
+    <div class="fi">
+      <div class="eco-badge">♻ Économie circulaire</div>
+      <h2 class="eco-t">Rien ne se perd.<br>Tout se <strong>transforme.</strong></h2>
+      <p class="eco-d">EcoCABOSSE est la preuve concrète de notre vision : même la cabosse — ce que la filière jette depuis toujours — devient un produit de soin exceptionnel. Un grain exfoliant naturel, upcyclé, 100% issu du fruit.</p>
+      <ul class="eco-ul">
+        <li>Grain exfoliant naturel issu des cabosses séchées et broyées</li>
+        <li>100% naturel, aucun additif chimique ni conservateur</li>
+        <li>Issu de l'économie circulaire du cacao ivoirien</li>
+        <li>Packaging premium noir mat, identité forte et cohérente</li>
+        <li>Idéal en complément d'un rituel de soin naturel</li>
+      </ul>
+      <a href="#contact" class="btn-p">Réserver EcoCABOSSE <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+    <div class="fi">
+      <div class="eco-box">
+        <span class="eco-box-icon">🌱</span>
+        <div class="eco-box-t">EcoCABOSSE</div>
+        <div class="eco-box-s">Grain exfoliant naturel · 300g</div>
+        <p class="eco-box-d">Issue de l'économie circulaire des cabosses de cacao ivoirien.<br><br>Packaging noir mat premium. Fenêtre transparente pour visualiser le produit. Certifié 100% naturel et upcyclé.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ALLERGENES & INFOS -->
+<section class="sec sec-info" id="infos">
+  <div class="mw">
+    <div class="fi">
+      <div class="sec-ey">Transparence</div>
+      <h2 class="sec-t">Allergènes, composition<br><em>& informations légales</em></h2>
+    </div>
+    <div class="info-grid">
+      <div class="info-card fi">
+        <span class="ic-icon">🥃</span>
+        <div class="ic-title">Strong Liqueur de Cacao</div>
+        <ul class="ic-ul">
+          <li>Titre alcoolique <span>28% vol.</span></li>
+          <li>Ingrédients <span>Fèves de cacao, alcool, sucre</span></li>
+          <li>Origine <span>Côte d'Ivoire</span></li>
+          <li>Conservation <span>À l'abri de la chaleur et lumière</span></li>
+        </ul>
+        <div class="alert-box"><strong>Allergènes :</strong> Peut contenir des traces de <strong>fruits à coque</strong>. Atelier traitant le cacao. Sans gluten · Sans lactose · Sans œuf.</div>
+      </div>
+      <div class="info-card fi">
+        <span class="ic-icon">🍊</span>
+        <div class="ic-title">Sweet Liqueur Mucilage</div>
+        <ul class="ic-ul">
+          <li>Titre alcoolique <span>28% vol.</span></li>
+          <li>Ingrédients <span>Mucilage de cacao, alcool, sucre naturel</span></li>
+          <li>Origine <span>Côte d'Ivoire</span></li>
+          <li>Conservation <span>À l'abri de la chaleur</span></li>
+        </ul>
+        <div class="alert-box"><strong>Allergènes :</strong> Contient des <strong>sulfites</strong> (traces naturelles de fermentation). Sans gluten · Sans lactose. Peut contenir traces de fruits tropicaux.</div>
+      </div>
+      <div class="info-card fi">
+        <span class="ic-icon">🌿</span>
+        <div class="ic-title">Nectar de Pulpe de Cacao</div>
+        <ul class="ic-ul">
+          <li>Alcool <span>0% vol. — Sans alcool</span></li>
+          <li>Ingrédients <span>Pulpe de cacao 100%, sans additif</span></li>
+          <li>Origine <span>Côte d'Ivoire</span></li>
+          <li>Conservation <span>Frais après ouverture — 3 jours max</span></li>
+        </ul>
+        <div class="alert-box"><strong>Allergènes :</strong> Aucun allergène majeur connu. <strong>100% naturel</strong>, sans conservateur ni colorant. Convient aux végétaliens et végétariens.</div>
+      </div>
+      <div class="info-card fi">
+        <span class="ic-icon">🎋</span>
+        <div class="ic-title">Liqueur Canne à Sucre</div>
+        <ul class="ic-ul">
+          <li>Titre alcoolique <span>50% vol.</span></li>
+          <li>Ingrédients <span>Canne à sucre brut, alcool artisanal</span></li>
+          <li>Origine <span>Côte d'Ivoire</span></li>
+          <li>Conservation <span>Température ambiante</span></li>
+        </ul>
+        <div class="alert-box"><strong>Allergènes :</strong> Peut contenir des traces de <strong>sulfites</strong>. Sans gluten · Sans lactose. Produit artisanal — légères variations naturelles entre lots.</div>
+      </div>
+      <div class="info-card fi">
+        <span class="ic-icon">🌱</span>
+        <div class="ic-title">EcoCABOSSE — Soin Exfoliant</div>
+        <ul class="ic-ul">
+          <li>Composition <span>Poudre de cabosse séchée 100%</span></li>
+          <li>Contenance <span>300 g</span></li>
+          <li>Usage <span>Cosmétique — usage externe uniquement</span></li>
+          <li>Conservation <span>Lieu sec, à l'abri de l'humidité</span></li>
+        </ul>
+        <div class="alert-box"><strong>Usage externe uniquement.</strong> Ne pas ingérer. Tenir hors de portée des enfants. Personnes allergiques au <strong>cacao</strong> : tester sur petite zone avant utilisation.</div>
+      </div>
+      <div class="info-card fi">
+        <span class="ic-icon">⚖️</span>
+        <div class="ic-title">Livraison & Commandes</div>
+        <ul class="ic-ul">
+          <li>Fabrication <span>Côte d'Ivoire (Made in CI)</span></li>
+          <li>Livraison <span>France & international sur devis</span></li>
+          <li>Délais <span>Confirmés à réception de commande</span></li>
+          <li>Paiement <span>À la livraison / sur accord</span></li>
+          <li>Commandes pro <span>Sur demande spéciale</span></li>
+        </ul>
+        <div class="alert-box"><strong>Produits alcoolisés :</strong> Vente <strong>strictement réservée aux personnes majeures (18 ans et plus)</strong>. En passant commande vous certifiez être majeur(e).</div>
+      </div>
+    </div>
+    <div class="legal-box fi">
+      <p>⚠️ <strong style="color:var(--or)">L'abus d'alcool est dangereux pour la santé.</strong> À consommer avec modération. La vente d'alcool est interdite aux mineurs de moins de 18 ans. Femmes enceintes : même en faible quantité, la consommation d'alcool peut avoir des conséquences graves sur la santé de votre enfant.</p>
+      <p>Les informations nutritionnelles détaillées figureront sur les étiquettes des produits finaux. Les formulations peuvent évoluer avant la mise en vente officielle. Pour toute allergie sévère, contactez-nous avant de passer commande.</p>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="sec sec-impact" id="impact">
+  <div class="mw">
+    <div class="fi">
+      <div class="sec-ey">Notre impact</div>
+      <h2 class="sec-t">Transformer une filière,<br><em>changer des vies</em></h2>
+    </div>
+    <div class="imp-grid">
+      <div class="imp-item fi">
+        <div class="imp-n">3×</div>
+        <div class="imp-l">Revenus planteurs</div>
+        <p class="imp-d">En valorisant chaque partie du fruit, les planteurs participent à une chaîne de valeur premium et ne vendent plus uniquement des fèves brutes.</p>
+      </div>
+      <div class="imp-item fi">
+        <div class="imp-n">0</div>
+        <div class="imp-l">Déchet de cabosse</div>
+        <p class="imp-d">La cabosse, abandonnée dans les plantations depuis des décennies, devient la matière première d'EcoCABOSSE.</p>
+      </div>
+      <div class="imp-item fi">
+        <div class="imp-n">♀</div>
+        <div class="imp-l">Femmes intégrées</div>
+        <p class="imp-d">La transformation locale crée des emplois directs pour les femmes rurales des zones de production en Côte d'Ivoire.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT & PRÉ-COMMANDE -->
+<section class="sec sec-contact" id="contact">
+  <div class="ct-inner">
+    <div class="fi">
+      <div class="sec-ey">Parler à la fondatrice</div>
+      <h2 class="ct-h2">Vous avez des questions ?<br><em>Je vous réponds personnellement.</em></h2>
+      <p class="ct-p">Aucun chatbot, aucune boîte mail anonyme. Pour toute question sur les produits, la livraison, ou pour en savoir plus sur le projet — je vous réponds directement sur WhatsApp.</p>
+
+      <div class="ct-method">
+        <div class="ct-ico">💬</div>
+        <div class="ct-text">
+          <strong>WhatsApp — Réponse directe</strong>
+          <span>Parlez à la fondatrice, posez vos questions,<br>obtenez des informations sur les produits.<br><a href="https://wa.me/+22500000000?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20CACAO%20MIDJ%20%F0%9F%AB%96" target="_blank">→ Écrire sur WhatsApp</a></span>
+        </div>
+      </div>
+      <div class="ct-method">
+        <div class="ct-ico">📦</div>
+        <div class="ct-text">
+          <strong>Pré-commande — Sans avance</strong>
+          <span>Remplissez le formulaire ci-contre. Aucun paiement requis maintenant. Vous serez recontacté(e) pour confirmer les détails et la livraison.</span>
+        </div>
+      </div>
+      <div class="ct-method">
+        <div class="ct-ico">🤝</div>
+        <div class="ct-text">
+          <strong>Commandes professionnelles</strong>
+          <span>Restaurants, épiceries fines, revendeurs — contactez-nous pour discuter de partenariats et conditions spéciales.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORMULAIRE -->
+    <div class="fi">
+      <div class="form-wrap">
+        <div id="formContent">
+          <div class="form-t">Réserver ma commande</div>
+          <div class="form-sub">Aucun paiement requis · Nous vous recontactons sous 48h</div>
+
+          <div class="fg">
+            <label>Nom complet *</label>
+            <input type="text" id="fNom" placeholder="Votre prénom et nom">
+          </div>
+          <div class="fg-row">
+            <div class="fg">
+              <label>Email *</label>
+              <input type="email" id="fEmail" placeholder="votre@email.com">
+            </div>
+            <div class="fg">
+              <label>Tél. / WhatsApp</label>
+              <input type="tel" id="fTel" placeholder="+33 6 00 00 00 00">
+            </div>
+          </div>
+          <div class="fg">
+            <label>Pays & ville de livraison *</label>
+            <input type="text" id="fLieu" placeholder="Ex : Paris, France ou Abidjan, Côte d'Ivoire">
+          </div>
+          <div class="fg">
+            <label>Produit(s) souhaité(s) *</label>
+            <div class="prod-checks">
+              <label class="pck"><input type="checkbox" value="strong"><span>🥃 Strong Liqueur</span></label>
+              <label class="pck"><input type="checkbox" value="sweet"><span>🍊 Sweet Liqueur</span></label>
+              <label class="pck"><input type="checkbox" value="nectar"><span>🌿 Nectar de Pulpe</span></label>
+              <label class="pck"><input type="checkbox" value="canne"><span>🎋 Liqueur Canne</span></label>
+              <label class="pck" style="grid-column:1/-1"><input type="checkbox" value="eco"><span>🌱 EcoCABOSSE (grain exfoliant)</span></label>
+            </div>
+          </div>
+          <div class="fg">
+            <label>Quantités & message (optionnel)</label>
+            <textarea id="fMsg" placeholder="Ex : 2 Sweet Liqueur, 1 EcoCABOSSE. Questions ou remarques..."></textarea>
+          </div>
+          <div class="fg">
+            <label>Comment nous avez-vous connu ?</label>
+            <select id="fSource">
+              <option value="">— Sélectionner —</option>
+              <option>Instagram</option>
+              <option>TikTok</option>
+              <option>Facebook</option>
+              <option>Salon de l'Agriculture</option>
+              <option>Bouche à oreille</option>
+              <option>Autre</option>
+            </select>
+          </div>
+          <button class="form-btn" onclick="sendForm()">Envoyer ma pré-commande →</button>
+          <p class="form-legal">En envoyant ce formulaire vous acceptez d'être recontacté(e) par CACAO MIDJ. Aucun paiement ne sera prélevé sans votre accord. Vente d'alcool réservée aux majeurs (18+).</p>
+        </div>
+
+        <div class="form-ok" id="formOk">
+          <div class="ok-icon">✅</div>
+          <h3>Merci, c'est noté !</h3>
+          <p>Votre pré-commande a bien été enregistrée. Je vous recontacte personnellement sous 24–48h pour confirmer les détails et organiser la livraison.<br><br><em>— La fondatrice, CACAO MIDJ</em></p>
+          <br>
+          <a id="waLink" href="#" target="_blank" class="btn-wa" style="margin-top:.8rem;justify-content:center;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Continuer sur WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-top">
+    <div>
+      <div class="foot-logo">CACAO MIDJ</div>
+      <div class="foot-tag">Le fruit entier, révélé — Made in Côte d'Ivoire</div>
+    </div>
+    <nav class="foot-nav">
+      <a href="#produits">Produits</a>
+      <a href="#ecocabosse">EcoCABOSSE</a>
+      <a href="#infos">Allergènes</a>
+      <a href="#impact">Impact</a>
+      <a href="#contact">Pré-commander</a>
+    </nav>
+  </div>
+  <div class="foot-bot">
+    © 2026 CACAO MIDJ · Tous droits réservés<br>
+    L'abus d'alcool est dangereux pour la santé — À consommer avec modération · Vente réservée aux majeurs (18+)
+  </div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('vis');});},{threshold:.1});
+  document.querySelectorAll('.fi').forEach(el=>obs.observe(el));
+
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',e=>{
+      const t=document.querySelector(a.getAttribute('href'));
+      if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}
+    });
+  });
+
+  function sendForm(){
+    const nom=document.getElementById('fNom').value.trim();
+    const email=document.getElementById('fEmail').value.trim();
+    const lieu=document.getElementById('fLieu').value.trim();
+    const prods=[...document.querySelectorAll('.prod-checks input:checked')].map(c=>c.value);
+    if(!nom){alert('Merci d\'indiquer votre nom complet.');return;}
+    if(!email||!email.includes('@')){alert('Merci d\'indiquer un email valide.');return;}
+    if(!lieu){alert('Merci d\'indiquer votre pays et ville de livraison.');return;}
+    if(!prods.length){alert('Merci de sélectionner au moins un produit.');return;}
+    const labels={strong:'Strong Liqueur',sweet:'Sweet Liqueur',nectar:'Nectar de Pulpe',canne:'Liqueur Canne',eco:'EcoCABOSSE'};
+    const tel=document.getElementById('fTel').value.trim();
+    const msg=document.getElementById('fMsg').value.trim();
+    const txt=`Bonjour ! Je viens de remplir le formulaire de pré-commande CACAO MIDJ 🫖\n\nNom : ${nom}\nEmail : ${email}${tel?'\nTél : '+tel:''}\nLivraison : ${lieu}\nProduits : ${prods.map(p=>labels[p]).join(', ')}${msg?'\n\n'+msg:''}`;
+    document.getElementById('waLink').href=`https://wa.me/+22500000000?text=${encodeURIComponent(txt)}`;
+    document.getElementById('formContent').style.display='none';
+    document.getElementById('formOk').style.display='block';
+  }
+</script>
+</body>
+</html>
